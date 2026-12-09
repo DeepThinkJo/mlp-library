@@ -1,0 +1,579 @@
+==================================================
+TEST SUMMARY
+==================================================
+Total : 548
+PASS  : 528
+FAIL  : 20
+Rate  : 96.35%
+
+==================================================
+CHECK RESULTS
+==================================================
+[PASS] XOR | Activation | ReLU | Prediction | Error: 0.000000e+00
+[PASS] XOR | Activation | ReLU | Loss | Error: 0.000000e+00
+[PASS] XOR | Activation | ReLU | dW[1] | Error: 1.387779e-17
+[PASS] XOR | Activation | ReLU | dB[1] | Error: 2.775558e-17
+[PASS] XOR | Activation | ReLU | dW[2] | Error: 1.387779e-17
+[PASS] XOR | Activation | ReLU | dB[2] | Error: 1.387779e-17
+[PASS] XOR | Activation | ReLU | W[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | ReLU | B[1] | Error: 2.168404e-19
+[PASS] XOR | Activation | ReLU | W[2] | Error: 0.000000e+00
+[PASS] XOR | Activation | ReLU | B[2] | Error: 1.084202e-19
+[PASS] XOR | Activation | Sigmoid | Prediction | Error: 0.000000e+00
+[PASS] XOR | Activation | Sigmoid | Loss | Error: 0.000000e+00
+[PASS] XOR | Activation | Sigmoid | dW[1] | Error: 6.938894e-18
+[PASS] XOR | Activation | Sigmoid | dB[1] | Error: 6.938894e-18
+[PASS] XOR | Activation | Sigmoid | dW[2] | Error: 2.081668e-17
+[PASS] XOR | Activation | Sigmoid | dB[2] | Error: 4.163336e-17
+[PASS] XOR | Activation | Sigmoid | W[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | Sigmoid | B[1] | Error: 7.115077e-20
+[PASS] XOR | Activation | Sigmoid | W[2] | Error: 0.000000e+00
+[PASS] XOR | Activation | Sigmoid | B[2] | Error: 4.336809e-19
+[PASS] XOR | Activation | Tanh | Prediction | Error: 1.110223e-16
+[PASS] XOR | Activation | Tanh | Loss | Error: 2.220446e-16
+[PASS] XOR | Activation | Tanh | dW[1] | Error: 3.469447e-17
+[PASS] XOR | Activation | Tanh | dB[1] | Error: 3.469447e-17
+[PASS] XOR | Activation | Tanh | dW[2] | Error: 6.938894e-17
+[PASS] XOR | Activation | Tanh | dB[2] | Error: 5.551115e-17
+[PASS] XOR | Activation | Tanh | W[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | Tanh | B[1] | Error: 3.252607e-19
+[PASS] XOR | Activation | Tanh | W[2] | Error: 0.000000e+00
+[PASS] XOR | Activation | Tanh | B[2] | Error: 4.336809e-19
+[PASS] XOR | Activation | Identity | Prediction | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | Loss | Error: 1.110223e-16
+[PASS] XOR | Activation | Identity | dW[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | dB[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | dW[2] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | dB[2] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | W[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | B[1] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | W[2] | Error: 0.000000e+00
+[PASS] XOR | Activation | Identity | B[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | MSE | Prediction | Error: 0.000000e+00
+[PASS] XOR | Loss | MSE | Loss | Error: 0.000000e+00
+[PASS] XOR | Loss | MSE | dW[1] | Error: 6.938894e-18
+[PASS] XOR | Loss | MSE | dB[1] | Error: 6.938894e-18
+[PASS] XOR | Loss | MSE | dW[2] | Error: 6.071532e-18
+[PASS] XOR | Loss | MSE | dB[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | MSE | W[1] | Error: 0.000000e+00
+[PASS] XOR | Loss | MSE | B[1] | Error: 5.421011e-20
+[PASS] XOR | Loss | MSE | W[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | MSE | B[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | BCE | Prediction | Error: 5.551115e-17
+[PASS] XOR | Loss | BCE | Loss | Error: 1.110223e-16
+[PASS] XOR | Loss | BCE | dW[1] | Error: 6.938894e-17
+[PASS] XOR | Loss | BCE | dB[1] | Error: 7.632783e-17
+[PASS] XOR | Loss | BCE | dW[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | BCE | dB[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | BCE | W[1] | Error: 0.000000e+00
+[PASS] XOR | Loss | BCE | B[1] | Error: 7.589415e-19
+[PASS] XOR | Loss | BCE | W[2] | Error: 0.000000e+00
+[PASS] XOR | Loss | BCE | B[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | SGD | Prediction | Error: 0.000000e+00
+[PASS] XOR | Optimizer | SGD | Loss | Error: 0.000000e+00
+[PASS] XOR | Optimizer | SGD | dW[1] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | SGD | dB[1] | Error: 2.775558e-17
+[PASS] XOR | Optimizer | SGD | dW[2] | Error: 5.551115e-17
+[PASS] XOR | Optimizer | SGD | dB[2] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | SGD | W[1] | Error: 2.168404e-19
+[PASS] XOR | Optimizer | SGD | B[1] | Error: 2.168404e-19
+[PASS] XOR | Optimizer | SGD | W[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | SGD | B[2] | Error: 1.084202e-19
+[PASS] XOR | Optimizer | Momentum | Prediction | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Momentum | Loss | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Momentum | dW[1] | Error: 3.469447e-18
+[PASS] XOR | Optimizer | Momentum | dB[1] | Error: 6.938894e-18
+[PASS] XOR | Optimizer | Momentum | dW[2] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | Momentum | dB[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Momentum | W[1] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Momentum | B[1] | Error: 6.776264e-20
+[PASS] XOR | Optimizer | Momentum | W[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Momentum | B[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | NAG | Prediction | Error: 0.000000e+00
+[PASS] XOR | Optimizer | NAG | Loss | Error: 0.000000e+00
+[PASS] XOR | Optimizer | NAG | dW[1] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | NAG | dB[1] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | NAG | dW[2] | Error: 3.469447e-17
+[PASS] XOR | Optimizer | NAG | dB[2] | Error: 4.163336e-17
+[FAIL] XOR | Optimizer | NAG | W[1] | Error: 1.143593e-04
+       Numerical mismatch
+[FAIL] XOR | Optimizer | NAG | B[1] | Error: 1.648159e-04
+       Numerical mismatch
+[FAIL] XOR | Optimizer | NAG | W[2] | Error: 4.520780e-04
+       Numerical mismatch
+[FAIL] XOR | Optimizer | NAG | B[2] | Error: 8.605513e-04
+       Numerical mismatch
+[PASS] XOR | Optimizer | AdaGrad | Prediction | Error: 0.000000e+00
+[PASS] XOR | Optimizer | AdaGrad | Loss | Error: 0.000000e+00
+[PASS] XOR | Optimizer | AdaGrad | dW[1] | Error: 3.295975e-17
+[PASS] XOR | Optimizer | AdaGrad | dB[1] | Error: 3.469447e-17
+[PASS] XOR | Optimizer | AdaGrad | dW[2] | Error: 2.775558e-17
+[PASS] XOR | Optimizer | AdaGrad | dB[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | AdaGrad | W[1] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | AdaGrad | B[1] | Error: 1.734723e-18
+[PASS] XOR | Optimizer | AdaGrad | W[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | AdaGrad | B[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | RMSProp | Prediction | Error: 8.326673e-17
+[PASS] XOR | Optimizer | RMSProp | Loss | Error: 2.220446e-16
+[PASS] XOR | Optimizer | RMSProp | dW[1] | Error: 2.515349e-17
+[PASS] XOR | Optimizer | RMSProp | dB[1] | Error: 1.561251e-17
+[PASS] XOR | Optimizer | RMSProp | dW[2] | Error: 2.775558e-17
+[PASS] XOR | Optimizer | RMSProp | dB[2] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | RMSProp | W[1] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | RMSProp | B[1] | Error: 1.734723e-18
+[PASS] XOR | Optimizer | RMSProp | W[2] | Error: 6.938894e-18
+[PASS] XOR | Optimizer | RMSProp | B[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Adam | Prediction | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Adam | Loss | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Adam | dW[1] | Error: 1.040834e-17
+[PASS] XOR | Optimizer | Adam | dB[1] | Error: 6.938894e-18
+[PASS] XOR | Optimizer | Adam | dW[2] | Error: 2.081668e-17
+[PASS] XOR | Optimizer | Adam | dB[2] | Error: 1.387779e-17
+[PASS] XOR | Optimizer | Adam | W[1] | Error: 2.220446e-16
+[PASS] XOR | Optimizer | Adam | B[1] | Error: 4.336809e-19
+[PASS] XOR | Optimizer | Adam | W[2] | Error: 0.000000e+00
+[PASS] XOR | Optimizer | Adam | B[2] | Error: 2.168404e-19
+[PASS] IRIS | Activation | ReLU | Prediction | Error: 1.110223e-16
+[PASS] IRIS | Activation | ReLU | Loss | Error: 2.220446e-16
+[PASS] IRIS | Activation | ReLU | dW[1] | Error: 2.220446e-16
+[PASS] IRIS | Activation | ReLU | dB[1] | Error: 8.326673e-17
+[PASS] IRIS | Activation | ReLU | dW[2] | Error: 6.938894e-18
+[PASS] IRIS | Activation | ReLU | dB[2] | Error: 6.730727e-16
+[PASS] IRIS | Activation | ReLU | W[1] | Error: 0.000000e+00
+[PASS] IRIS | Activation | ReLU | B[1] | Error: 8.673617e-19
+[PASS] IRIS | Activation | ReLU | W[2] | Error: 0.000000e+00
+[PASS] IRIS | Activation | ReLU | B[2] | Error: 6.749159e-18
+[PASS] IRIS | Activation | Sigmoid | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Activation | Sigmoid | Loss | Error: 2.220446e-16
+[PASS] IRIS | Activation | Sigmoid | dW[1] | Error: 5.551115e-16
+[PASS] IRIS | Activation | Sigmoid | dB[1] | Error: 2.081668e-17
+[PASS] IRIS | Activation | Sigmoid | dW[2] | Error: 2.220446e-16
+[PASS] IRIS | Activation | Sigmoid | dB[2] | Error: 5.551115e-17
+[PASS] IRIS | Activation | Sigmoid | W[1] | Error: 2.775558e-17
+[PASS] IRIS | Activation | Sigmoid | B[1] | Error: 2.168404e-19
+[PASS] IRIS | Activation | Sigmoid | W[2] | Error: 2.602085e-18
+[PASS] IRIS | Activation | Sigmoid | B[2] | Error: 6.505213e-19
+[PASS] IRIS | Activation | Tanh | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Activation | Tanh | Loss | Error: 4.440892e-16
+[PASS] IRIS | Activation | Tanh | dW[1] | Error: 2.220446e-16
+[PASS] IRIS | Activation | Tanh | dB[1] | Error: 1.734723e-17
+[PASS] IRIS | Activation | Tanh | dW[2] | Error: 3.330669e-16
+[PASS] IRIS | Activation | Tanh | dB[2] | Error: 5.551115e-17
+[PASS] IRIS | Activation | Tanh | W[1] | Error: 0.000000e+00
+[PASS] IRIS | Activation | Tanh | B[1] | Error: 2.168404e-19
+[PASS] IRIS | Activation | Tanh | W[2] | Error: 3.469447e-18
+[PASS] IRIS | Activation | Tanh | B[2] | Error: 4.336809e-19
+[PASS] IRIS | Activation | Identity | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Activation | Identity | Loss | Error: 0.000000e+00
+[PASS] IRIS | Activation | Identity | dW[1] | Error: 4.440892e-16
+[PASS] IRIS | Activation | Identity | dB[1] | Error: 1.110223e-16
+[PASS] IRIS | Activation | Identity | dW[2] | Error: 1.332268e-15
+[PASS] IRIS | Activation | Identity | dB[2] | Error: 1.110223e-16
+[PASS] IRIS | Activation | Identity | W[1] | Error: 0.000000e+00
+[PASS] IRIS | Activation | Identity | B[1] | Error: 8.673617e-19
+[PASS] IRIS | Activation | Identity | W[2] | Error: 1.110223e-16
+[PASS] IRIS | Activation | Identity | B[2] | Error: 8.673617e-19
+[PASS] IRIS | Loss | MSE | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Loss | MSE | Loss | Error: 0.000000e+00
+[PASS] IRIS | Loss | MSE | dW[1] | Error: 8.673617e-18
+[PASS] IRIS | Loss | MSE | dB[1] | Error: 1.301043e-18
+[PASS] IRIS | Loss | MSE | dW[2] | Error: 1.387779e-17
+[PASS] IRIS | Loss | MSE | dB[2] | Error: 3.469447e-18
+[PASS] IRIS | Loss | MSE | W[1] | Error: 0.000000e+00
+[PASS] IRIS | Loss | MSE | B[1] | Error: 1.355253e-20
+[PASS] IRIS | Loss | MSE | W[2] | Error: 0.000000e+00
+[PASS] IRIS | Loss | MSE | B[2] | Error: 3.388132e-20
+[PASS] IRIS | Loss | CCE | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Loss | CCE | Loss | Error: 0.000000e+00
+[PASS] IRIS | Loss | CCE | dW[1] | Error: 2.664535e-15
+[PASS] IRIS | Loss | CCE | dB[1] | Error: 1.110223e-15
+[PASS] IRIS | Loss | CCE | dW[2] | Error: 8.881784e-16
+[PASS] IRIS | Loss | CCE | dB[2] | Error: 3.885781e-16
+[PASS] IRIS | Loss | CCE | W[1] | Error: 6.938894e-18
+[PASS] IRIS | Loss | CCE | B[1] | Error: 1.040834e-17
+[PASS] IRIS | Loss | CCE | W[2] | Error: 5.551115e-17
+[PASS] IRIS | Loss | CCE | B[2] | Error: 3.903128e-18
+[PASS] IRIS | Optimizer | SGD | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | SGD | Loss | Error: 0.000000e+00
+[PASS] IRIS | Optimizer | SGD | dW[1] | Error: 2.442491e-15
+[PASS] IRIS | Optimizer | SGD | dB[1] | Error: 3.330669e-16
+[PASS] IRIS | Optimizer | SGD | dW[2] | Error: 6.661338e-16
+[PASS] IRIS | Optimizer | SGD | dB[2] | Error: 3.885781e-16
+[PASS] IRIS | Optimizer | SGD | W[1] | Error: 2.775558e-17
+[PASS] IRIS | Optimizer | SGD | B[1] | Error: 3.469447e-18
+[PASS] IRIS | Optimizer | SGD | W[2] | Error: 5.551115e-17
+[PASS] IRIS | Optimizer | SGD | B[2] | Error: 3.903128e-18
+[PASS] IRIS | Optimizer | Momentum | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | Momentum | Loss | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | Momentum | dW[1] | Error: 3.330669e-16
+[PASS] IRIS | Optimizer | Momentum | dB[1] | Error: 5.551115e-17
+[PASS] IRIS | Optimizer | Momentum | dW[2] | Error: 1.332268e-15
+[PASS] IRIS | Optimizer | Momentum | dB[2] | Error: 1.665335e-16
+[PASS] IRIS | Optimizer | Momentum | W[1] | Error: 2.775558e-17
+[PASS] IRIS | Optimizer | Momentum | B[1] | Error: 5.421011e-19
+[PASS] IRIS | Optimizer | Momentum | W[2] | Error: 1.110223e-16
+[PASS] IRIS | Optimizer | Momentum | B[2] | Error: 1.734723e-18
+[PASS] IRIS | Optimizer | NAG | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | NAG | Loss | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | NAG | dW[1] | Error: 1.776357e-15
+[PASS] IRIS | Optimizer | NAG | dB[1] | Error: 2.775558e-17
+[PASS] IRIS | Optimizer | NAG | dW[2] | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | NAG | dB[2] | Error: 1.110223e-16
+[FAIL] IRIS | Optimizer | NAG | W[1] | Error: 2.890313e-02
+       Numerical mismatch
+[FAIL] IRIS | Optimizer | NAG | B[1] | Error: 4.868744e-03
+       Numerical mismatch
+[FAIL] IRIS | Optimizer | NAG | W[2] | Error: 9.257599e-03
+       Numerical mismatch
+[FAIL] IRIS | Optimizer | NAG | B[2] | Error: 3.573244e-03
+       Numerical mismatch
+[PASS] IRIS | Optimizer | AdaGrad | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | AdaGrad | Loss | Error: 4.440892e-16
+[PASS] IRIS | Optimizer | AdaGrad | dW[1] | Error: 1.776357e-15
+[PASS] IRIS | Optimizer | AdaGrad | dB[1] | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | AdaGrad | dW[2] | Error: 1.554312e-15
+[PASS] IRIS | Optimizer | AdaGrad | dB[2] | Error: 1.665335e-16
+[PASS] IRIS | Optimizer | AdaGrad | W[1] | Error: 1.734723e-18
+[PASS] IRIS | Optimizer | AdaGrad | B[1] | Error: 1.734723e-18
+[PASS] IRIS | Optimizer | AdaGrad | W[2] | Error: 3.469447e-18
+[PASS] IRIS | Optimizer | AdaGrad | B[2] | Error: 0.000000e+00
+[PASS] IRIS | Optimizer | RMSProp | Prediction | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | RMSProp | Loss | Error: 1.776357e-15
+[PASS] IRIS | Optimizer | RMSProp | dW[1] | Error: 2.220446e-15
+[PASS] IRIS | Optimizer | RMSProp | dB[1] | Error: 6.661338e-16
+[PASS] IRIS | Optimizer | RMSProp | dW[2] | Error: 1.776357e-15
+[PASS] IRIS | Optimizer | RMSProp | dB[2] | Error: 3.330669e-16
+[PASS] IRIS | Optimizer | RMSProp | W[1] | Error: 1.734723e-18
+[PASS] IRIS | Optimizer | RMSProp | B[1] | Error: 1.734723e-18
+[PASS] IRIS | Optimizer | RMSProp | W[2] | Error: 0.000000e+00
+[PASS] IRIS | Optimizer | RMSProp | B[2] | Error: 1.734723e-18
+[PASS] IRIS | Optimizer | Adam | Prediction | Error: 1.084202e-19
+[PASS] IRIS | Optimizer | Adam | Loss | Error: 1.776357e-15
+[PASS] IRIS | Optimizer | Adam | dW[1] | Error: 2.220446e-15
+[PASS] IRIS | Optimizer | Adam | dB[1] | Error: 2.220446e-16
+[PASS] IRIS | Optimizer | Adam | dW[2] | Error: 1.776357e-15
+[PASS] IRIS | Optimizer | Adam | dB[2] | Error: 3.330669e-16
+[PASS] IRIS | Optimizer | Adam | W[1] | Error: 0.000000e+00
+[PASS] IRIS | Optimizer | Adam | B[1] | Error: 2.168404e-19
+[PASS] IRIS | Optimizer | Adam | W[2] | Error: 0.000000e+00
+[PASS] IRIS | Optimizer | Adam | B[2] | Error: 2.168404e-19
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | dW[1] | Error: 1.421085e-14
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | dB[1] | Error: 2.664535e-14
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | dW[2] | Error: 4.547474e-13
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | dB[2] | Error: 3.197442e-13
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | dW[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | dB[3] | Error: 2.842171e-14
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | W[1] | Error: 2.220446e-16
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | B[1] | Error: 2.775558e-16
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | W[2] | Error: 3.552714e-15
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | B[2] | Error: 3.219647e-15
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | ReLU | B[3] | Error: 2.220446e-16
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | dW[1] | Error: 4.440892e-16
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | dB[1] | Error: 3.512815e-17
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | dW[2] | Error: 2.775558e-17
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | dB[2] | Error: 2.664535e-15
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | dW[3] | Error: 8.881784e-16
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | dB[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | W[1] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | B[1] | Error: 3.523657e-19
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | W[2] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | B[2] | Error: 2.602085e-17
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Sigmoid | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | Prediction | Error: 4.440892e-16
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | dW[1] | Error: 3.552714e-15
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | dB[1] | Error: 3.747003e-16
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | dW[2] | Error: 8.881784e-16
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | dB[2] | Error: 2.819966e-14
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | dW[3] | Error: 8.673617e-19
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | dB[3] | Error: 4.440892e-16
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | W[1] | Error: 2.775558e-17
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | B[1] | Error: 3.740497e-18
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | W[2] | Error: 5.551115e-17
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | B[2] | Error: 2.810252e-16
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Tanh | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Identity | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Identity | Loss | Error: 3.725290e-09
+[PASS] CALIFORNIA HOUSING | Activation | Identity | dW[1] | Error: 1.164153e-10
+[PASS] CALIFORNIA HOUSING | Activation | Identity | dB[1] | Error: 2.637535e-11
+[PASS] CALIFORNIA HOUSING | Activation | Identity | dW[2] | Error: 2.328306e-10
+[PASS] CALIFORNIA HOUSING | Activation | Identity | dB[2] | Error: 1.455192e-11
+[PASS] CALIFORNIA HOUSING | Activation | Identity | dW[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Identity | dB[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Identity | W[1] | Error: 1.818989e-12
+[PASS] CALIFORNIA HOUSING | Activation | Identity | B[1] | Error: 2.629008e-13
+[PASS] CALIFORNIA HOUSING | Activation | Identity | W[2] | Error: 1.818989e-12
+[PASS] CALIFORNIA HOUSING | Activation | Identity | B[2] | Error: 1.421085e-13
+[PASS] CALIFORNIA HOUSING | Activation | Identity | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Activation | Identity | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Loss | MSE | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Loss | MSE | Loss | Error: 1.164153e-10
+[PASS] CALIFORNIA HOUSING | Loss | MSE | dW[1] | Error: 1.164153e-10
+[PASS] CALIFORNIA HOUSING | Loss | MSE | dB[1] | Error: 3.979039e-13
+[PASS] CALIFORNIA HOUSING | Loss | MSE | dW[2] | Error: 5.820766e-11
+[PASS] CALIFORNIA HOUSING | Loss | MSE | dB[2] | Error: 1.705303e-12
+[PASS] CALIFORNIA HOUSING | Loss | MSE | dW[3] | Error: 2.328306e-10
+[PASS] CALIFORNIA HOUSING | Loss | MSE | dB[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Loss | MSE | W[1] | Error: 9.094947e-13
+[PASS] CALIFORNIA HOUSING | Loss | MSE | B[1] | Error: 3.996803e-15
+[PASS] CALIFORNIA HOUSING | Loss | MSE | W[2] | Error: 9.094947e-13
+[PASS] CALIFORNIA HOUSING | Loss | MSE | B[2] | Error: 1.687539e-14
+[PASS] CALIFORNIA HOUSING | Loss | MSE | W[3] | Error: 3.637979e-12
+[PASS] CALIFORNIA HOUSING | Loss | MSE | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | dW[1] | Error: 1.455192e-11
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | dB[1] | Error: 2.273737e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | dW[2] | Error: 4.656613e-10
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | dB[2] | Error: 3.637979e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | dW[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | dB[3] | Error: 2.273737e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | W[1] | Error: 1.136868e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | B[1] | Error: 2.309264e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | W[2] | Error: 3.637979e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | B[2] | Error: 3.552714e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | SGD | B[3] | Error: 3.552714e-15
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | dW[1] | Error: 2.842171e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | dB[1] | Error: 3.979039e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | dW[2] | Error: 2.910383e-11
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | dB[2] | Error: 2.046363e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | dW[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | dB[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | W[1] | Error: 2.220446e-16
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | B[1] | Error: 3.907985e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | W[2] | Error: 4.547474e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | B[2] | Error: 1.953993e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Momentum | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | dW[1] | Error: 4.547474e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | dB[1] | Error: 3.241851e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | dW[2] | Error: 2.273737e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | dB[2] | Error: 2.930989e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | dW[3] | Error: 2.842171e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | NAG | dB[3] | Error: 3.552714e-15
+[FAIL] CALIFORNIA HOUSING | Optimizer | NAG | W[1] | Error: 1.202412e+02
+       Numerical mismatch
+[FAIL] CALIFORNIA HOUSING | Optimizer | NAG | B[1] | Error: 3.460809e-02
+       Numerical mismatch
+[FAIL] CALIFORNIA HOUSING | Optimizer | NAG | W[2] | Error: 6.559822e+01
+       Numerical mismatch
+[FAIL] CALIFORNIA HOUSING | Optimizer | NAG | B[2] | Error: 8.684324e-02
+       Numerical mismatch
+[FAIL] CALIFORNIA HOUSING | Optimizer | NAG | W[3] | Error: 1.090528e+02
+       Numerical mismatch
+[FAIL] CALIFORNIA HOUSING | Optimizer | NAG | B[3] | Error: 2.035069e-01
+       Numerical mismatch
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | dW[1] | Error: 1.136868e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | dB[1] | Error: 1.421085e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | dW[2] | Error: 1.455192e-11
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | dB[2] | Error: 1.080025e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | dW[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | dB[3] | Error: 5.684342e-14
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | W[1] | Error: 2.775558e-17
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | B[1] | Error: 1.734723e-18
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | W[2] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | B[2] | Error: 1.734723e-18
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | AdaGrad | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | dW[1] | Error: 1.818989e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | dB[1] | Error: 1.762146e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | dW[2] | Error: 2.910383e-11
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | dB[2] | Error: 2.444267e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | dW[3] | Error: 2.910383e-11
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | dB[3] | Error: 1.136868e-13
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | W[1] | Error: 2.775558e-17
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | B[1] | Error: 1.734723e-18
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | W[2] | Error: 1.734723e-18
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | B[2] | Error: 1.734723e-18
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | RMSProp | B[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | Prediction | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | Loss | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | dW[1] | Error: 7.275958e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | dB[1] | Error: 5.684342e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | dW[2] | Error: 1.164153e-10
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | dB[2] | Error: 2.501110e-12
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | dW[3] | Error: 2.328306e-10
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | dB[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | W[1] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | B[1] | Error: 2.168404e-19
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | W[2] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | B[2] | Error: 2.168404e-19
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | W[3] | Error: 0.000000e+00
+[PASS] CALIFORNIA HOUSING | Optimizer | Adam | B[3] | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | Loss | Error: 5.820766e-11
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | dW[1] | Error: 5.820766e-11
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | dB[1] | Error: 6.821210e-13
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | dW[2] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | dB[2] | Error: 2.842171e-13
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | dW[3] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | dB[3] | Error: 3.410605e-13
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | W[1] | Error: 9.094947e-13
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | B[1] | Error: 7.105427e-15
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | W[2] | Error: 4.547474e-13
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | B[2] | Error: 2.664535e-15
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | W[3] | Error: 4.547474e-13
+[PASS] ENERGY EFFICIENCY | Activation | ReLU | B[3] | Error: 3.552714e-15
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | Loss | Error: 1.136868e-13
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | dW[1] | Error: 7.105427e-15
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | dB[1] | Error: 2.220446e-16
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | dW[2] | Error: 3.552714e-15
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | dB[2] | Error: 1.776357e-14
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | dW[3] | Error: 7.105427e-15
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | dB[3] | Error: 3.552714e-14
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | W[1] | Error: 1.110223e-16
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | B[1] | Error: 2.168404e-18
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | W[2] | Error: 1.110223e-16
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | B[2] | Error: 1.942890e-16
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | W[3] | Error: 2.220446e-16
+[PASS] ENERGY EFFICIENCY | Activation | Sigmoid | B[3] | Error: 3.608225e-16
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | Prediction | Error: 2.220446e-16
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | dW[1] | Error: 2.842171e-14
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | dB[1] | Error: 6.938894e-17
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | dW[2] | Error: 1.776357e-15
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | dB[2] | Error: 1.598721e-14
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | dW[3] | Error: 7.105427e-15
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | dB[3] | Error: 2.842171e-14
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | W[1] | Error: 2.220446e-16
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | B[1] | Error: 6.505213e-19
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | W[2] | Error: 5.551115e-17
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | B[2] | Error: 1.665335e-16
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | W[3] | Error: 2.220446e-16
+[PASS] ENERGY EFFICIENCY | Activation | Tanh | B[3] | Error: 2.775558e-16
+[PASS] ENERGY EFFICIENCY | Activation | Identity | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Activation | Identity | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Activation | Identity | dW[1] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Activation | Identity | dB[1] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Activation | Identity | dW[2] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Activation | Identity | dB[2] | Error: 1.847411e-13
+[PASS] ENERGY EFFICIENCY | Activation | Identity | dW[3] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Activation | Identity | dB[3] | Error: 1.705303e-13
+[PASS] ENERGY EFFICIENCY | Activation | Identity | W[1] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Activation | Identity | B[1] | Error: 2.220446e-15
+[PASS] ENERGY EFFICIENCY | Activation | Identity | W[2] | Error: 1.136868e-13
+[PASS] ENERGY EFFICIENCY | Activation | Identity | B[2] | Error: 1.776357e-15
+[PASS] ENERGY EFFICIENCY | Activation | Identity | W[3] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Activation | Identity | B[3] | Error: 1.776357e-15
+[PASS] ENERGY EFFICIENCY | Loss | MSE | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Loss | MSE | Loss | Error: 5.820766e-11
+[PASS] ENERGY EFFICIENCY | Loss | MSE | dW[1] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Loss | MSE | dB[1] | Error: 1.705303e-13
+[PASS] ENERGY EFFICIENCY | Loss | MSE | dW[2] | Error: 5.820766e-11
+[PASS] ENERGY EFFICIENCY | Loss | MSE | dB[2] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Loss | MSE | dW[3] | Error: 3.637979e-12
+[PASS] ENERGY EFFICIENCY | Loss | MSE | dB[3] | Error: 5.684342e-14
+[PASS] ENERGY EFFICIENCY | Loss | MSE | W[1] | Error: 4.547474e-13
+[PASS] ENERGY EFFICIENCY | Loss | MSE | B[1] | Error: 1.776357e-15
+[PASS] ENERGY EFFICIENCY | Loss | MSE | W[2] | Error: 4.547474e-13
+[PASS] ENERGY EFFICIENCY | Loss | MSE | B[2] | Error: 2.220446e-15
+[PASS] ENERGY EFFICIENCY | Loss | MSE | W[3] | Error: 5.684342e-14
+[PASS] ENERGY EFFICIENCY | Loss | MSE | B[3] | Error: 5.551115e-16
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | dW[1] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | dB[1] | Error: 1.136868e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | dW[2] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | dB[2] | Error: 5.684342e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | dW[3] | Error: 5.820766e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | dB[3] | Error: 5.684342e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | W[1] | Error: 1.136868e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | B[1] | Error: 1.110223e-15
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | W[2] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | B[2] | Error: 5.551115e-16
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | W[3] | Error: 4.547474e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | SGD | B[3] | Error: 8.881784e-16
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | dW[1] | Error: 7.275958e-12
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | dB[1] | Error: 8.526513e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | dW[2] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | dB[2] | Error: 1.136868e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | dW[3] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | dB[3] | Error: 3.979039e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | W[1] | Error: 1.136868e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | B[1] | Error: 8.881784e-16
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | W[2] | Error: 4.547474e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | B[2] | Error: 1.110223e-15
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | W[3] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Momentum | B[3] | Error: 3.996803e-15
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | Loss | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | dW[1] | Error: 1.818989e-12
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | dB[1] | Error: 1.953993e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | dW[2] | Error: 1.818989e-12
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | dB[2] | Error: 1.776357e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | dW[3] | Error: 7.275958e-12
+[PASS] ENERGY EFFICIENCY | Optimizer | NAG | dB[3] | Error: 3.552714e-14
+[FAIL] ENERGY EFFICIENCY | Optimizer | NAG | W[1] | Error: 9.495164e+01
+       Numerical mismatch
+[FAIL] ENERGY EFFICIENCY | Optimizer | NAG | B[1] | Error: 1.364587e-01
+       Numerical mismatch
+[FAIL] ENERGY EFFICIENCY | Optimizer | NAG | W[2] | Error: 1.124365e+02
+       Numerical mismatch
+[FAIL] ENERGY EFFICIENCY | Optimizer | NAG | B[2] | Error: 1.514682e-01
+       Numerical mismatch
+[FAIL] ENERGY EFFICIENCY | Optimizer | NAG | W[3] | Error: 2.989170e+02
+       Numerical mismatch
+[FAIL] ENERGY EFFICIENCY | Optimizer | NAG | B[3] | Error: 4.447868e-01
+       Numerical mismatch
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | dW[1] | Error: 2.182787e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | dB[1] | Error: 1.705303e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | dW[2] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | dB[2] | Error: 2.842171e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | dW[3] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | dB[3] | Error: 1.705303e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | W[1] | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | B[1] | Error: 1.734723e-18
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | W[2] | Error: 5.551115e-17
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | B[2] | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | W[3] | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | AdaGrad | B[3] | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | dW[1] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | dB[1] | Error: 8.526513e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | dW[2] | Error: 5.820766e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | dB[2] | Error: 3.979039e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | dW[3] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | dB[3] | Error: 2.273737e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | W[1] | Error: 5.551115e-17
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | B[1] | Error: 1.734723e-18
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | W[2] | Error: 1.387779e-17
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | B[2] | Error: 1.734723e-18
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | W[3] | Error: 1.110223e-16
+[PASS] ENERGY EFFICIENCY | Optimizer | RMSProp | B[3] | Error: 1.734723e-18
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | Prediction | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | Loss | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | dW[1] | Error: 1.455192e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | dB[1] | Error: 1.421085e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | dW[2] | Error: 2.182787e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | dB[2] | Error: 8.526513e-14
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | dW[3] | Error: 2.910383e-11
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | dB[3] | Error: 1.705303e-13
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | W[1] | Error: 0.000000e+00
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | B[1] | Error: 4.336809e-19
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | W[2] | Error: 2.775558e-17
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | B[2] | Error: 2.168404e-19
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | W[3] | Error: 3.469447e-18
+[PASS] ENERGY EFFICIENCY | Optimizer | Adam | B[3] | Error: 2.168404e-19
