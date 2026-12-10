@@ -1,7 +1,5 @@
-
-import sys
 import time
-import resource
+from datetime import datetime
 from pathlib import Path
 
 import torch
@@ -29,9 +27,18 @@ TEST_PATH = ROOT_DIR / config.TEST_DATA_PATH
 RESULT_DIR = ROOT_DIR / config.RESULT_DIR
 RESULT_DIR.mkdir(parents=True, exist_ok=True)
 
-RESULT_PATH = RESULT_DIR / config.RESULT_FILE
-SUMMARY_PATH = RESULT_PATH.with_name(
-    RESULT_PATH.stem + "_summary.csv"
+# Timestamp (local time) is appended to the end of each file name,
+# e.g. fixed_epochs_20261211_004500.csv
+#      fixed_epochs_summary_20261211_004500.csv
+TIMESTAMP = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+_result_file = Path(config.RESULT_FILE)
+
+RESULT_PATH = RESULT_DIR / (
+    f"{_result_file.stem}_{TIMESTAMP}{_result_file.suffix}"
+)
+SUMMARY_PATH = RESULT_DIR / (
+    f"{_result_file.stem}_summary_{TIMESTAMP}{_result_file.suffix}"
 )
 
 
@@ -44,6 +51,8 @@ DEVICES = ["cpu"]
 if torch.backends.mps.is_available():
     DEVICES.append("mps")
 
+BACKENDS = ["jomlp", *DEVICES]
+
 print("Available devices:", DEVICES)
 
 
@@ -51,25 +60,6 @@ def synchronize(device):
 
     if device == "mps":
         torch.mps.synchronize()
-
-
-# ========================================
-# MEMORY MEASUREMENT
-# ========================================
-
-def get_peak_memory_mb():
-
-    peak_memory = resource.getrusage(
-        resource.RUSAGE_SELF
-    ).ru_maxrss
-
-    # macOS reports bytes; Linux reports KB.
-    if sys.platform == "darwin":
-        peak_memory /= (1024 ** 2)
-    else:
-        peak_memory /= 1024
-
-    return peak_memory
 
 
 # ========================================
@@ -140,7 +130,7 @@ def create_jomlp(seed):
 
     model = MLP(
         config.LAYERS,
-        [ReLU(), Softmax()],
+        config.ACTIVATIONS,
         CCE(),
         seed
     )
@@ -203,7 +193,8 @@ def train_torch(
 
     model.train()
 
-    epoch_loss = 0.0
+    # Accumulate on the device; synchronize only once per epoch
+    epoch_loss = torch.zeros((), device=device)
 
     indices = torch.as_tensor(
         indices,
@@ -232,7 +223,7 @@ def train_torch(
 
         epoch_loss += loss.detach() * len(batch_indices)
 
-    return epoch_loss.item / len(indices)
+    return epoch_loss.item() / len(indices)
 
 
 def evaluate_torch(model, x, y):
@@ -345,8 +336,7 @@ def run_experiment(
         "iteration_time": jomlp_time / updates,
         "throughput": samples_processed / jomlp_time,
         "data_preparation_time": 0.0,
-        "process_peak_memory_mb": get_peak_memory_mb(),
-        "train_loss": jomlp_losses[-1],
+        "train_loss": float(jomlp_losses[-1]),
         "test_loss": float(jomlp_eval["loss"]),
         "accuracy": float(jomlp_eval["accuracy"])
     })
@@ -410,14 +400,13 @@ def run_experiment(
             "iteration_time": training_time / updates,
             "throughput": samples_processed / training_time,
             "data_preparation_time": data_preparation_times[device],
-            "process_peak_memory_mb": get_peak_memory_mb(),
-            "train_loss": losses[-1],
-            "test_loss": evaluation["loss"],
-            "accuracy": evaluation["accuracy"]
+            "train_loss": float(losses[-1]),
+            "test_loss": float(evaluation["loss"]),
+            "accuracy": float(evaluation["accuracy"])
         })
 
     # ------------------------------------
-    # Calculate speedup
+    # Calculate speedup (paired within the same run)
     # ------------------------------------
 
     cpu_time = next(
@@ -465,24 +454,22 @@ print("Repeats     :", config.REPEATS)
 print("Experiments :", total_experiments)
 
 
-# Start a fresh result file
-if RESULT_PATH.exists():
-    RESULT_PATH.unlink()
-
-if SUMMARY_PATH.exists():
-    SUMMARY_PATH.unlink()
+print("Result file :", RESULT_PATH.name)
+print("Summary file:", SUMMARY_PATH.name)
 
 
 experiment_bar = tqdm(
     total=total_experiments,
-    desc="Benchmark"
+    desc="Benchmark",
+    dynamic_ncols=True,
+    bar_format="{l_bar}{bar:20}{r_bar}"
 )
 
-for epochs in config.EPOCHS_LIST:
+for repeat in range(config.REPEATS):
 
-    for batch_size in config.BATCH_SIZES:
+    for epochs in config.EPOCHS_LIST:
 
-        for repeat in range(config.REPEATS):
+        for batch_size in config.BATCH_SIZES:
 
             results = run_experiment(
                 epochs,
@@ -509,31 +496,84 @@ experiment_bar.close()
 # SUMMARY
 # ========================================
 
+SKIP_FIRST_REPEAT = False
+
 df = pd.read_csv(RESULT_PATH)
 
+if SKIP_FIRST_REPEAT and config.REPEATS > 1:
+    df = df[df["repeat"] > 0]
+
+df["device"] = pd.Categorical(
+    df["device"],
+    categories=BACKENDS,
+    ordered=True
+)
+
+TIMING_METRICS = [
+    "training_time",
+    "iteration_time",
+    "throughput",
+    "speedup_vs_cpu",
+    "speedup_vs_jomlp"
+]
+
+QUALITY_METRICS = [
+    "train_loss",
+    "test_loss",
+    "accuracy"
+]
+
+aggregations = {
+    metric: ["median", "mean", "std", "min", "max"]
+    for metric in TIMING_METRICS
+}
+
+aggregations.update({
+    metric: ["mean", "std"]
+    for metric in QUALITY_METRICS
+})
+
+aggregations["repeat"] = ["count"]
+
 summary = (
-    df.groupby(["epochs", "batch_size", "device"])
-    .agg({
-        "training_time": ["mean", "std"],
-        "iteration_time": ["mean", "std"],
-        "throughput": ["mean", "std"],
-        "speedup_vs_cpu": ["mean", "std"],
-        "speedup_vs_jomlp": ["mean", "std"],
-        "process_peak_memory_mb": ["mean", "max"],
-        "train_loss": ["mean", "std"],
-        "test_loss": ["mean", "std"],
-        "accuracy": ["mean", "std"]
-    })
+    df.groupby(
+        ["epochs", "batch_size", "device"],
+        observed=True
+    )
+    .agg(aggregations)
+)
+
+summary.columns = [
+    f"{metric}_{stat}" for metric, stat in summary.columns
+]
+
+summary = (
+    summary
+    .rename(columns={"repeat_count": "n_runs"})
+    .reset_index()
     .round(6)
 )
 
+HEADLINE_COLUMNS = [
+    "epochs",
+    "batch_size",
+    "device",
+    "n_runs",
+    "training_time_median",
+    "iteration_time_median",
+    "throughput_median",
+    "speedup_vs_cpu_median",
+    "speedup_vs_jomlp_median",
+    "accuracy_mean"
+]
+
 print("\n" + "=" * 60)
-print("BENCHMARK SUMMARY")
+print("BENCHMARK SUMMARY (medians; full statistics in the CSV)")
 print("=" * 60)
 
-print(summary)
+print(summary[HEADLINE_COLUMNS].to_string(index=False))
 
-summary.to_csv(SUMMARY_PATH)
+summary.to_csv(SUMMARY_PATH, index=False)
 
 print("\nResults saved to:", RESULT_PATH)
 print("Summary saved to:", SUMMARY_PATH)

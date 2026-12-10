@@ -45,8 +45,8 @@ y_test = one_hot_encode(y_test, CLASSES)
 # Set hyperparameters
 # --------------------------------------------------
 
-LAYERS = [4, 3]
-ACTIVATIONS = [Softmax()]
+LAYERS = [4, 8, 3]
+ACTIVATIONS = [ReLU(), Softmax()]
 LOSS = CCE()
 
 INIT_METHOD = "xavier"

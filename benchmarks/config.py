@@ -1,17 +1,25 @@
+from jomlp.activations import ReLU, Softmax
+
 SEED = 42
 REPEATS = 5
 
-EPOCHS_LIST = [5, 10, 20]
+EPOCHS_LIST = [10, 20, 50]
 
 BATCH_SIZES = [
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
     16384,
-    32768,
-    60000
+    32768
 ]
 
 LEARNING_RATE = 0.001
 
-LAYERS = [784, 1024, 10]
+LAYERS = [784, 1024, 512, 256, 128, 10]
+ACTIVATIONS = [ReLU(), ReLU(), ReLU(), ReLU(), Softmax()]
 
 INIT_METHOD = "he"
 INIT_DISTRIBUTION = "normal"
