@@ -71,7 +71,7 @@ A detailed report covering the mathematical foundations,
 implementation details, numerical stability, experiments,
 and performance benchmarks.
 
-- [Read the Project Report (PDF)](docs/report/report.pdf)
+- [Read the Project Report (PDF)](docs/report/main.pdf)
 - [LaTeX Source](docs/report/)
 
 ## Project Structure
