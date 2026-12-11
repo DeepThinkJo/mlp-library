@@ -1,0 +1,52 @@
+\section{Conclusion}
+
+This project focused on understanding the mathematical
+foundations and computational mechanisms of neural networks
+by implementing a Multilayer Perceptron (MLP) library
+from scratch using Python and NumPy.
+
+The resulting library provides configurable network
+architectures, forward and backward propagation,
+multiple activation and loss functions, and several
+optimization algorithms.
+It also includes supporting utilities for parameter
+initialization, data preprocessing, performance evaluation,
+and visualization.
+
+The implementation was evaluated through numerical
+comparisons with PyTorch across classification and
+regression datasets.
+A total of 528 out of 548 numerical comparisons passed,
+corresponding to a pass rate of 96.35\%.
+The discrepancies were limited to NAG parameter updates, 
+because JoMLP stores the current parameters whereas PyTorch stores the look-ahead parameters.
+
+Practical classification experiments on XOR, Iris, and
+MNIST further demonstrated the applicability of the
+implemented library.
+The MNIST experiment achieved a test accuracy of 96.96\%,
+demonstrating the library's ability to handle a
+higher-dimensional multiclass classification task.
+
+Finally, computational benchmarks compared JoMLP with
+PyTorch running on CPU and Apple MPS.
+The results showed that PyTorch consistently achieved
+shorter training times than JoMLP in the tested configurations.
+They also demonstrated that the relative performance
+of CPU and MPS depended on batch size.
+While CPU was faster for smaller batches, MPS achieved
+up to approximately 1.37 times the training performance
+of CPU at larger batch sizes.
+
+Through this project, the implementation process provided
+a deeper understanding of forward propagation,
+backpropagation, optimization algorithms, numerical
+validation, and hardware-dependent computational performance.
+More importantly, it highlighted that translating
+mathematical formulations into software requires careful
+consideration of numerical behavior and implementation details.
+
+Future work may include improving computational efficiency,
+investigating memory-related bottlenecks, and extending
+the library with additional neural network architectures
+and training capabilities.

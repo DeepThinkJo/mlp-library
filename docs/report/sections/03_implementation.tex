@@ -1,0 +1,95 @@
+\section{Implementation}
+
+\subsection{Library Architecture}
+
+The library was implemented in Python using NumPy as the primary computational framework.
+Rather than relying on an existing deep learning framework, the implementation explicitly handles parameter initialization, forward propagation, backpropagation, and parameter updates.
+
+To maintain modularity and extensibility, the library was organized into separate modules, each responsible for a specific component of the neural network.
+
+The core implementation consists of the following modules:
+
+\begin{itemize}
+    \item \textbf{MLP:} Manages network architecture, parameter initialization, forward and backward propagation, and the training process.
+    \item \textbf{Activations:} Provides activation functions used across network layers.
+    \item \textbf{Losses:} Implements objective functions for measuring prediction errors.
+    \item \textbf{Optimizers:} Implements optimization algorithms for updating network parameters.
+    \item \textbf{Metrics:} Provides evaluation metrics for classification tasks.
+    \item \textbf{Data:} Provides utilities for data preprocessing and dataset splitting.
+    \item \textbf{Visualization:} Provides functions for visualizing training progress and decision boundaries.
+\end{itemize}
+
+This modular structure separates the responsibilities of individual components, allowing activation functions, loss functions, and optimizers to be selected independently without modifying the core MLP implementation.
+
+\subsection{Core MLP Implementation}
+
+The MLP class serves as the central component of the library.
+It supports configurable network architectures, allowing users to specify the number of neurons in each layer and select the corresponding activation functions and loss function.
+
+Network parameters are stored as lists of weight matrices and bias vectors.
+This representation accommodates networks with arbitrary numbers of layers and different layer widths.
+
+The implementation follows a consistent row-vector convention for both individual samples and batches.
+Consequently, the same matrix operations can be used for single-sample and mini-batch computations.
+
+During training, the network processes the dataset in mini-batches.
+For each batch, it performs forward propagation, computes the loss, propagates gradients backward, and updates the parameters using the selected optimizer.
+
+The training procedure also supports optional parameter-history tracking and configurable logging, making it possible to monitor optimization progress and analyze parameter changes during training.
+
+\subsection{Modular Components}
+
+The library provides multiple implementations of activation functions, loss functions, and optimizers.
+These components are designed to be interchangeable, enabling different combinations to be evaluated without changing the underlying network architecture.
+
+The implemented components are summarized below.
+
+\begin{table}[H]
+    \centering
+    \caption{Implemented components of the MLP library.}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Component} & \textbf{Implementations} \\
+        \midrule
+        Activation Functions & ReLU, Sigmoid, Tanh, Identity, Softmax \\
+        Loss Functions & MSE, BCE, CCE \\
+        Optimizers & SGD, Momentum, NAG, AdaGrad, RMSProp, Adam \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Each optimizer is responsible for maintaining its own internal state and computing parameter updates.
+For example, momentum-based methods maintain moving averages of gradients, while adaptive optimizers such as AdaGrad, RMSProp, and Adam maintain additional statistics to adjust parameter-wise learning rates.
+
+Separating optimization algorithms from the MLP class allows the same network implementation to be trained using different optimization strategies.
+
+\subsection{Numerical Stability and Implementation Considerations}
+
+Implementing mathematical operations in a numerical computing environment requires additional considerations beyond their mathematical definitions.
+In particular, floating-point arithmetic can introduce numerical errors or produce undefined values when operations involve extreme values or invalid inputs.
+
+One important consideration arises in the computation of cross-entropy losses.
+Since the logarithm is undefined at zero, predicted probabilities are clipped using a small positive constant before logarithmic operations.
+This prevents invalid values from occurring during loss computation.
+
+Parameter initialization is another important consideration.
+The library provides several initialization strategies, including LeCun, Xavier, and He initialization, with both normal and uniform distributions.
+These methods help control the scale of initial weights according to the network architecture and activation functions.
+
+In addition, consistent parameter and gradient shapes are maintained throughout forward propagation, backpropagation, and parameter updates.
+This is particularly important when handling different batch sizes and networks with varying layer dimensions.
+
+\subsection{Supporting Utilities}
+
+In addition to the core neural network implementation, several utilities were developed to support data preparation, model evaluation, visualization, and interoperability.
+
+The data module provides functions for splitting datasets into training and test sets and converting class labels into one-hot encoded representations.
+
+The metrics module supports the computation of classification metrics, including accuracy, precision, recall, and F1-score.
+These metrics provide a more comprehensive assessment of model performance than loss alone.
+
+For visualization, the library provides functions to plot training loss and animate decision boundaries for binary classification problems with two input features.
+
+Finally, a PyTorch conversion module was implemented to construct an equivalent PyTorch model from the NumPy-based MLP.
+It also supports copying the NumPy model parameters into the corresponding PyTorch model.
+This functionality provides a consistent basis for numerical comparisons between the two implementations, which are discussed in the following section.

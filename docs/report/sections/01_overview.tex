@@ -1,0 +1,57 @@
+\section{Project Overview}
+
+\subsection{Motivation}
+
+Deep learning frameworks such as PyTorch provide high-level interfaces that make it convenient to build and train neural networks.
+However, relying entirely on these abstractions can make it difficult to understand the underlying computations and mathematical principles.
+
+The objective of this project is to bridge this gap by implementing a Multilayer Perceptron (MLP) library from scratch using Python and NumPy.
+Rather than relying on automatic differentiation or built-in neural network modules, the implementation explicitly handles forward propagation, backpropagation, and parameter optimization.
+
+\subsection{Project Objectives}
+
+The project has three primary objectives:
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+    \item \textbf{Implementation}
+
+    Develop JoMLP, a modular MLP library that supports configurable network architectures, activation functions, loss functions, and optimization algorithms.
+    
+    \item \textbf{Validation}
+
+    Verify the numerical correctness of the implementation by comparing its predictions, loss values, gradients, and parameter updates against equivalent PyTorch models.
+    
+    \item \textbf{Experimentation}
+
+    Evaluate the implemented library through classification experiments and computational benchmarks, analyzing both model performance and execution efficiency.
+    
+\end{enumerate}
+
+\subsection{Project Scope}
+
+The project covers the implementation and evaluation of the following components:
+
+\begin{itemize}
+
+    \item \textbf{Neural Network Architecture:}
+    Configurable fully connected neural networks with arbitrary layer sizes.
+
+    \item \textbf{Core Computations:}
+    Forward propagation and backpropagation using matrix operations.
+
+    \item \textbf{Activation and Loss Functions:}
+    ReLU, Sigmoid, Tanh, Identity, Softmax, MSE, Binary Cross-Entropy, and Categorical Cross-Entropy.
+
+    \item \textbf{Optimization Algorithms:}
+    SGD, Momentum, Nesterov Accelerated Gradient, AdaGrad, RMSProp, and Adam.
+
+    \item \textbf{Supporting Utilities:}
+    Weight initialization, evaluation metrics,
+    parameters management, data preprocessing, and visualization.
+
+    \item \textbf{Experimental Evaluation:}
+    Classification experiments on XOR, Iris, and MNIST; numerical validation on classification and regression datasets; and CPU--MPS performance benchmarking.
+    
+\end{itemize}
+
+The implementation is built primarily with NumPy, while PyTorch is used as a reference framework for numerical validation and performance comparison.

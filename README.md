@@ -65,6 +65,15 @@ The library provides fundamental components for training neural networks, while 
 - Loss visualization
 - Decision boundary visualization for binary classification
 
+## Project Report
+
+A detailed report covering the mathematical foundations,
+implementation details, numerical stability, experiments,
+and performance benchmarks.
+
+- [Read the Project Report (PDF)](docs/report/report.pdf)
+- [LaTeX Source](docs/report/)
+
 ## Project Structure
 
 ```text

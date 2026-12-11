@@ -1,0 +1,201 @@
+\section{Architecture and Mathematical Foundations}
+
+\subsection{MLP Architecture}
+
+A Multilayer Perceptron (MLP) is a feedforward neural network composed of an input layer, one or more hidden layers, and an output layer.
+Each layer consists of neurons that perform affine transformations followed by nonlinear activation functions.
+
+\input{figures/mlp_architecture}
+
+Let $L$ denote the total number of layers, indexed from $0$ to $L-1$, where layer $0$ is the input layer and layer $L-1$ is the output layer.
+
+Let $n_l$ represent the number of neurons in layer $l$.
+For each trainable layer $l$, where $l \in \{1,\ldots,L-1\}$, the network parameters are defined as
+
+\begin{equation}
+    \mathbf{W}^{(l)} \in \mathbb{R}^{n_{l-1} \times n_l},
+    \qquad
+    \mathbf{b}^{(l)} \in \mathbb{R}^{1 \times n_l},
+\end{equation}
+
+Here, $\mathbf{W}^{(l)}$ and $\mathbf{b}^{(l)}$ denote the matrix and the bias vector, respectively.
+
+The input and output of each layer are denoted by $\mathbf{h}^{(l)}$, with
+
+\begin{equation}
+    \mathbf{h}^{(0)} = \mathbf{x},
+    \qquad
+    \hat{\mathbf{y}} = \mathbf{h}^{(L-1)}.
+\end{equation}
+
+Throughout this report, individual samples are represented as row vectors, and the network uses row-wise matrix operations.
+
+\subsection{Forward Propagation}
+
+Forward propagation computes the network prediction by sequentially applying affine transformations and activation functions across layers.
+
+For an individual input sample, the pre-activation values at layer $l$ are calculated as
+
+\begin{equation}
+    \mathbf{z}^{(l)} = \mathbf{h}^{(l-1)}\mathbf{W}^{(l)} + \mathbf{b}^{(l)}.
+\end{equation}
+
+An activation function is then applied to obtain the output of the layer:
+
+\begin{equation}
+    \mathbf{h}^{(l)} = \phi^{(l)}(\mathbf{z}^{(l)}).
+\end{equation}
+
+These operations are represented for $l = 1, \dots, L-1$, producing the final prediction
+
+\begin{equation}
+    \hat{\mathbf{y}} = \mathbf{h}^{(L-1)}.
+\end{equation}
+
+The use of nonlinear activation functions is essential because a composition of affine transformations remains an affine transformation.
+Nonlinearities allow the network to represent more complex functions.
+
+\subsection{Backpropagation}
+
+Backpropagation computes the gradients of the loss
+function with respect to the network parameters
+by applying the chain rule of differentiation.
+
+For a single training sample, we begin with the gradient of the loss with respect to the output activation:
+
+\begin{equation}
+    \frac{\partial \ell}{\partial \mathbf{h}^{(L-1)}}.
+\end{equation}
+
+At each layer $l$, the gradient with respect to the pre-activation vector is obtained by differentiating the activation function:
+
+\begin{equation}
+    \frac{\partial \ell}{\partial \mathbf{z}^{(l)}} =
+    \frac{\partial \ell}{\partial \mathbf{h}^{(l)}}
+    \mathbf{J}_{\phi^{(l)}}(\mathbf{z}^{(l)}),
+\end{equation}
+
+where $\mathbf{J}_{\phi^{(l)}}(\mathbf{z}^{(l)})$ denotes the Jacobian matrix of the activation function at layer $l$.
+
+For element-wise activation functions such as ReLU, Sigmoid, and Tanh, this Jacobian is a diagonal matrix. Consequently, the expression reduces to an element-wise multiplication:
+
+\begin{equation}
+    \frac{\partial \ell}{\partial \mathbf{z}^{(l)}} =
+    \frac{\partial \ell}{\partial \mathbf{h}^{(l)}}
+    \odot
+    \phi'^{(l)}(\mathbf{z}^{(l)}). 
+\end{equation}
+
+However, not all activation functions operate independently on each neuron. For example, Softmax couples all output components through its normalization. Its Jacobian is generally non-diagonal, so the gradient must be computed using the full Jacobian-vector product rather than element-wise multiplication.
+
+Once the gradient with respect to the pre-activation vector is obtained, it is propagated to the preceding layer:
+
+\begin{equation}
+    \frac{\partial \ell}{\partial \mathbf{h}^{(l-1)}} =
+    \frac{\partial \ell}{\partial \mathbf{z}^{(l)}}
+    (\mathbf{W}^{(l)})^T.
+\end{equation}
+
+Repeating these operations from the output layer to the first trainable layer allows gradients to be computed throughout the network.
+
+Finally, the gradients with respect to the weights and the biases are given by:
+
+\begin{equation}
+    \frac{\partial \ell}{\partial \mathbf{W}^{(l)}} =
+    (\mathbf{h}^{(l-1)})^T\frac{\partial \ell}{\partial \mathbf{z}^{(l)}},
+    \qquad
+    \frac{\partial \ell}{\partial \mathbf{b}^{(l)}} =
+    \frac{\partial \ell}{\partial \mathbf{z}^{(l)}}
+\end{equation}
+
+These gradients are subsequently used by the optimizers to update the network parameters.
+
+\subsection{Mini-batch Gradient Computation}
+
+The forward and backward propagation procedures described above are derived for a single training sample.
+However, the network can process multiple samples simultaneously by extending these operations to matrix computations.
+
+Let $m$ denote the number of samples in a mini-batch.
+The input batch is represented as
+
+\begin{equation}
+    \mathbf{X} \in \mathbb{R}^{m \times n_0},
+\end{equation}
+
+where each row corresponds to an individual input sample.
+
+For a mini-batch, forward propagation is performed as
+
+\begin{equation}
+    \mathbf{Z}^{(l)}
+    =
+    \mathbf{H}^{(l-1)}\mathbf{W}^{(l)}
+    +
+    \mathbf{b}^{(l)},
+\end{equation}
+
+\begin{equation}
+    \mathbf{H}^{(l)}
+    =
+    \phi^{(l)}(\mathbf{Z}^{(l)}).
+\end{equation}
+
+Here, $\mathbf{H}^{(l-1)}\mathbf{W}^{(l)}$ has shape $(m, n_l)$, while $\mathbf{b}^{(l)}$ has shape $(1, n_l)$.
+The bias vector is added to every row of the resulting matrix through broadcasting, allowing the same bias parameters to be applied to all samples in the mini-batch.
+
+To compute the gradients, let $\ell_r$ denote the loss for the $r$-th sample.
+The mini-batch loss is defined as the mean of the individual sample losses:
+
+\begin{equation}
+    \mathcal{L}
+    =
+    \frac{1}{m}
+    \sum_{r=1}^{m} \ell_r.
+\end{equation}
+
+For a single sample, the gradients with respect to the weights and biases are
+
+\begin{equation}
+    \frac{\partial \ell_r}{\partial \mathbf{W}^{(l)}}
+    =
+    (\mathbf{h}_r^{(l-1)})^T
+    \frac{\partial \ell_r}{\partial \mathbf{z}_r^{(l)}},
+    \qquad
+    \frac{\partial \ell_r}{\partial \mathbf{b}^{(l)}}
+    =
+    \frac{\partial \ell_r}{\partial \mathbf{z}_r^{(l)}}.
+\end{equation}
+
+For a mini-batch, the gradients are obtained by averaging the contributions from all samples.
+Let $\mathbf{\Delta}^{(l)} \in \mathbb{R}^{m \times n_l}$ denote the matrix whose $r$-th row is $\frac{\partial \ell_r}{\partial \mathbf{z}_r^{(l)}}$.
+The resulting weight and bias gradients are
+
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial \mathbf{W}^{(l)}}
+    =
+    \frac{1}{m}
+    (\mathbf{H}^{(l-1)})^T
+    \mathbf{\Delta}^{(l)},
+\end{equation}
+
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial \mathbf{b}^{(l)}}
+    =
+    \frac{1}{m}
+    \sum_{r=1}^{m}
+    \mathbf{\Delta}_{r,:}^{(l)}.
+\end{equation}
+
+Thus, the weight gradient is computed by summing the outer products of the corresponding activations and pre-activation gradients across samples, while the bias gradient is obtained by summing the pre-activation gradients across samples.
+Both are then averaged over the mini-batch.
+
+The mini-batch size determines the gradient computation strategy:
+
+\begin{itemize}
+    \item \textbf{Stochastic Gradient Descent (SGD):} $m = 1$, where the gradient is computed using one sample at a time.
+    \item \textbf{Mini-batch Gradient Descent:} $1 < m < N$, where the gradient is computed using a subset of the training samples.
+    \item \textbf{Batch Gradient Descent:} $m = N$, where the gradient is computed using the entire training dataset.
+\end{itemize}
+
+Here, $N$ denotes the total number of training samples.
+By adjusting the mini-batch size, the same propagation and gradient computation procedures can support all three optimization strategies.

@@ -1,0 +1,283 @@
+\section{Experiments}
+
+\subsection{Experimental Overview}
+
+The implemented MLP library was evaluated through practical
+classification experiments and computational benchmarks.
+
+Classification experiments were conducted on three datasets:
+XOR, Iris, and MNIST.
+These experiments examined the library's ability to learn
+nonlinear decision boundaries and perform multiclass classification.
+
+In addition, a computational benchmark compared JoMLP with
+PyTorch running on CPU and Apple MPS.
+The benchmark investigated how execution time and throughput
+changed with different batch sizes and training durations.
+
+\subsection{Classification Experiments}
+
+\subsubsection{Experimental Setup}
+
+The classification experiments used different network architectures
+according to the characteristics of each dataset.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Classification experiment configurations.}
+    \label{tab:classification_setup}
+    \small
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Setting} &
+        \textbf{XOR} &
+        \textbf{Iris} &
+        \textbf{MNIST} \\
+        \hline
+        Architecture &
+        [2, 2, 1] &
+        [4, 8, 3] &
+        [784, 128, 10] \\
+        Activation &
+        Tanh, Sigmoid &
+        ReLU, Softmax &
+        ReLU, Softmax \\
+        Loss &
+        BCE &
+        CCE &
+        CCE \\
+        Initialization &
+        Xavier Normal &
+        Xavier Normal &
+        LeCun Normal \\
+        Epochs &
+        10,000 &
+        10,000 &
+        1,000 \\
+        Batch Size &
+        4 &
+        Full Batch &
+        64 \\
+        Optimizer &
+        Adam &
+        Adam &
+        Adam \\
+        Learning Rate &
+        0.001 &
+        0.001 &
+        0.001 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+All experiments used a random seed of 42.
+The XOR experiment used all four samples for training and evaluation.
+The Iris experiment used a separate test set after splitting the
+dataset into training and test subsets.
+Similarly, MNIST training and test data were provided separately.
+
+\subsubsection{Classification Results}
+
+The classification performance was evaluated using loss,
+accuracy, precision, recall, and F1-score.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Classification experiment results.}
+    \label{tab:classification_results}
+    \small
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Metric} &
+        \textbf{XOR} &
+        \textbf{Iris} &
+        \textbf{MNIST} \\
+        \hline
+        Loss &
+        0.002411 &
+        0.192142 &
+        0.837591 \\
+        Accuracy &
+        1.0000 &
+        0.9667 &
+        0.9696 \\
+        Precision &
+        1.0000 &
+        0.9744 &
+        0.9696 \\
+        Recall &
+        1.0000 &
+        0.9524 &
+        0.9693 \\
+        F1-score &
+        1.0000 &
+        0.9610 &
+        0.9691 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The XOR experiment achieved perfect classification performance
+on all four training samples, demonstrating that the network
+successfully learned a nonlinear decision boundary.
+Since the same samples were used for both training and evaluation,
+this result represents training-set performance rather than
+generalization to unseen data.
+
+The Iris model achieved an accuracy of 96.67\% and an
+F1-score of 96.10\% on the test set.
+The results indicate that the implemented network can learn
+a useful representation for a multiclass classification task.
+
+On MNIST, the model achieved a test accuracy of 96.96\% and an
+F1-score of 96.91\%.
+This demonstrates that the library can also handle a
+higher-dimensional classification problem involving ten classes.
+
+The loss values should be interpreted in the context of each
+dataset and loss function.
+Therefore, differences in loss magnitude across datasets do not
+directly indicate differences in classification performance.
+
+\subsection{Computational Benchmark}
+
+\subsubsection{Benchmark Configuration}
+
+A computational benchmark was conducted to compare the execution
+efficiency of JoMLP and PyTorch on the MNIST dataset.
+
+The benchmark used a deeper network architecture than the
+classification experiment:
+
+\begin{equation}
+    [784, 1024, 512, 256, 128, 10].
+\end{equation}
+
+ReLU was used in all four hidden layers, followed by Softmax
+in the output layer.
+
+The benchmark evaluated three execution configurations:
+JoMLP using NumPy, PyTorch on CPU, and PyTorch on Apple MPS.
+The number of training epochs was set to 10, 20, and 50,
+while batch sizes ranged from 256 to 32,768.
+
+Each configuration was executed five times.
+The median training time was used as the primary performance
+measure to reduce the influence of individual run variations.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Benchmark configuration.}
+    \label{tab:benchmark_setup}
+    \small
+    \begin{tabular}{ll}
+        \hline
+        \textbf{Setting} & \textbf{Configuration} \\
+        \hline
+        Dataset & MNIST \\
+        Architecture & [784, 1024, 512, 256, 128, 10] \\
+        Activations & ReLU $\times$ 4, Softmax \\
+        Epochs & 10, 20, 50 \\
+        Batch Sizes & 256--32,768 \\
+        Implementations & JoMLP, PyTorch CPU, PyTorch MPS \\
+        Repetitions & 5 per configuration \\
+        Hardware & MacBook Air (M1) \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsubsection{Training Time Comparison}
+
+Table~\ref{tab:benchmark_time} presents the median training
+times for the 50-epoch experiments.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Median training time for 50 epochs (seconds).}
+    \label{tab:benchmark_time}
+    \small
+    \begin{tabular}{rccc}
+        \hline
+        \textbf{Batch Size} &
+        \textbf{JoMLP} &
+        \textbf{CPU} &
+        \textbf{MPS} \\
+        \hline
+        256   & 211.63 & 69.06 & 84.93 \\
+        512   & 170.09 & 50.76 & 55.66 \\
+        1,024 & 148.40 & 43.31 & 41.02 \\
+        2,048 & 136.59 & 40.75 & 34.50 \\
+        4,096 & 129.22 & 37.93 & 30.97 \\
+        8,192 & 126.60 & 35.95 & 29.31 \\
+        16,384 & 126.76 & 35.39 & 27.67 \\
+        32,768 & 170.43 & 35.29 & 26.01 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The results show that the relative performance of CPU and MPS
+depended strongly on batch size.
+
+For smaller batch sizes, CPU outperformed MPS.
+At batch sizes of 256 and 512, MPS required more time than CPU.
+This suggests that the overhead associated with GPU execution
+can outweigh its computational benefits when the workload
+is relatively small.
+
+As the batch size increased, MPS became more efficient.
+It first outperformed CPU at a batch size of 1,024 in the
+tested configurations.
+The performance gap became more apparent at larger batch sizes.
+
+At a batch size of 32,768, MPS completed the 50-epoch experiment
+in 26.01 seconds, compared with 35.29 seconds on CPU.
+This corresponds to approximately 1.36 times faster execution.
+
+The same general trend was observed in the 10- and 20-epoch
+experiments.
+The highest observed median speedup of MPS over CPU was
+approximately 1.37 times, obtained with 10 epochs and a
+batch size of 32,768.
+
+Figure~\ref{fig:throughput} shows the training throughput across all batch sizes.
+
+\input{figures/benchmark}
+
+\subsubsection{JoMLP and PyTorch Performance}
+
+PyTorch outperformed JoMLP across all tested configurations.
+For the 50-epoch experiment with a batch size of 32,768,
+PyTorch CPU was approximately 4.81 times faster than JoMLP,
+while PyTorch MPS was approximately 6.55 times faster.
+
+Note that the data type of the JoMLP parameters was not explicitly specified.
+As a result, JoMLP computed in NumPy's default \texttt{float64}, while the
+PyTorch models used \texttt{float32}. This difference may have disadvantaged
+JoMLP, so the measured performance gap should not be attributed solely to the
+implementations themselves.
+
+The benchmark also revealed a different scaling behavior
+between JoMLP and PyTorch.
+In the 50-epoch experiment, PyTorch maintained or improved its execution time
+as the batch size increased, whereas JoMLP became slower when the batch size
+increased from 16,384 to 32,768.
+
+This behavior was particularly visible in the 50-epoch
+experiment, where JoMLP's median training time increased
+from 126.76 seconds to 170.43 seconds.
+The range across repeated runs also widened substantially at the largest
+batch size, indicating greater run-to-run variation.
+
+These observations suggest that increasing batch size does
+not necessarily improve execution efficiency for every
+implementation.
+However, the benchmark alone does not identify the precise
+cause of JoMLP's performance degradation.
+Further profiling of memory usage, array operations,
+and memory bandwidth would be required to determine
+the underlying bottleneck.
+
+Overall, the benchmark demonstrates that hardware acceleration
+is workload-dependent.
+Although MPS was less efficient than CPU for small batches,
+it provided a measurable advantage for larger workloads.

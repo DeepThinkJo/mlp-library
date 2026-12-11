@@ -1,0 +1,215 @@
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{tikzpicture}[
+        neuron/.style={
+            circle,
+            draw=black,
+            thick,
+            minimum size=8mm,
+            inner sep=0pt
+        },
+        input neuron/.style={
+            neuron,
+            fill=blue!15
+        },
+        hidden neuron/.style={
+            neuron,
+            fill=violet!15
+        },
+        output neuron/.style={
+            neuron,
+            fill=green!15
+        },
+        connection/.style={
+            -{Stealth[length=1.5mm]},
+            thin,
+            black!75
+        },
+        layer label/.style={
+            font=\small\bfseries,
+            align=center
+        }
+    ]
+
+    % ========================================
+    % NODE COORDINATES
+    % ========================================
+
+    % Input layer
+    \foreach \i/\y in {
+        1/2.5,
+        2/1.5,
+        3/0.5,
+        4/-1.5
+    } {
+        \coordinate (I\i) at (0,\y);
+    }
+
+    % First hidden layer
+    \foreach \i/\y in {
+        1/2.5,
+        2/1.5,
+        3/0.5,
+        4/-1.5
+    } {
+        \coordinate (H1\i) at (3,\y);
+    }
+
+    % Last hidden layer
+    \foreach \i/\y in {
+        1/2.5,
+        2/1.5,
+        3/0.5,
+        4/-1.5
+    } {
+        \coordinate (HL\i) at (10,\y);
+    }
+
+    % Output layer
+    \foreach \i/\y in {
+        1/2.5,
+        2/1.5,
+        3/0.5,
+        4/-1.5
+    } {
+        \coordinate (O\i) at (13,\y);
+    }
+
+    % ========================================
+    % CONNECTIONS
+    % ========================================
+
+    % Input -> First hidden layer
+    \foreach \i in {1,...,4} {
+        \foreach \j in {1,...,4} {
+            \draw[connection] (I\i) -- (H1\j);
+        }
+    }
+
+    % Last hidden layer -> Output
+    \foreach \i in {1,...,4} {
+        \foreach \j in {1,...,4} {
+            \draw[connection] (HL\i) -- (O\j);
+        }
+    }
+
+    % Intermediate hidden layers (schematic)
+    \draw[
+        connection,
+        dashed,
+        thick
+    ] (3.5,0.5) -- (9.5,0.5);
+
+    % ========================================
+    % NEURONS
+    % ========================================
+
+    % Input layer
+    \foreach \i in {1,...,4} {
+        \node[input neuron] at (I\i) {};
+    }
+
+    % First hidden layer
+    \foreach \i in {1,...,4} {
+        \node[hidden neuron] at (H1\i) {};
+    }
+
+    % Last hidden layer
+    \foreach \i in {1,...,4} {
+        \node[hidden neuron] at (HL\i) {};
+    }
+
+    % Output layer
+    \foreach \i in {1,...,4} {
+        \node[output neuron] at (O\i) {};
+    }
+
+
+    % ========================================
+    % LAYER LABELS
+    % ========================================
+    
+    \node[layer label] at (0,4.0) {Input Layer};
+    \node at (0,3.4) {$l=0$};
+    
+    \node[layer label] at (3,4.0) {Hidden Layer};
+    \node at (3,3.4) {$l=1$};
+    
+    \node[
+        layer label,
+        text width=3.5cm
+    ] at (6.5,4.0)
+        {Intermediate Hidden\\Layers};
+    
+    \node at (6.5,3.15)
+        {$l=2,\ldots,L-3$};
+    
+    \node[layer label] at (10,4.0) {Hidden Layer};
+    \node at (10,3.4) {$l=L-2$};
+    
+    \node[layer label] at (13,4.0) {Output Layer};
+    \node at (13,3.4) {$l=L-1$};
+    
+
+    % ========================================
+    % ELLIPSIS
+    % ========================================
+
+    \node at (0,-0.5) {$\vdots$};
+    \node at (3,-0.5) {$\vdots$};
+    \node at (10,-0.5) {$\vdots$};
+    \node at (13,-0.5) {$\vdots$};
+
+    \node at (6.5,1.5) {$\cdots$};
+
+    % ========================================
+    % WEIGHTS AND BIASES
+    % ========================================
+
+    \node at (0,-2.2)
+        {$\mathbf{h}^{(0)}=\mathbf{x}$};
+
+    \node at (3,-2.2)
+        {$\mathbf{W}^{(1)},\mathbf{b}^{(1)}$};
+
+    \node at (6.5,-2.2)
+        {$\cdots$};
+
+    \node at (10,-2.2)
+        {$\mathbf{W}^{(L-2)},\mathbf{b}^{(L-2)}$};
+
+    \node at (13,-2.2)
+        {$\mathbf{W}^{(L-1)},\mathbf{b}^{(L-1)}$};
+
+    % ========================================
+    % FORWARD PROPAGATION
+    % ========================================
+
+    \draw[
+        ->,
+        >=Stealth,
+        thick
+    ] (-0.7,-3.0) -- (13.7,-3.0);
+
+    \node at (6.5,-3.45)
+    {$
+    \mathbf{h}^{(l)}
+    =
+    \phi^{(l)}
+    \left(
+        \mathbf{h}^{(l-1)}\mathbf{W}^{(l)}
+        +
+        \mathbf{b}^{(l)}
+    \right)
+    $};
+
+    \end{tikzpicture}
+
+    \caption{Architecture of a fully connected
+    multilayer perceptron.}
+
+    \label{fig:mlp_architecture}
+
+\end{figure}

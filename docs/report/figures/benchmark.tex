@@ -1,0 +1,64 @@
+% preamble:
+%   \usepackage{pgfplots}
+%   \usepgfplotslibrary{groupplots}
+%   \usetikzlibrary{calc}
+%   \pgfplotsset{compat=1.18}
+\begin{figure}[htbp]
+\centering
+\definecolor{cjomlp}{HTML}{2A78D6}
+\definecolor{ctcpu}{HTML}{1BAF7A}
+\definecolor{ctgpu}{HTML}{EDA100}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.6cm, y descriptions at=edge left},
+  width=6.2cm, height=5.8cm,
+  xmode=log, log basis x=2,
+  xmin=181, xmax=46341,
+  xtick={256,512,1024,2048,4096,8192,16384,32768},
+  xticklabels={256,512,1K,2K,4K,8K,16K,32K},
+  x tick label style={rotate=45, anchor=north east},
+  ymin=0, ymax=125,
+  ytick={0,25,50,75,100,125},
+  xlabel={Batch size},
+  ylabel={Throughput ($\times 10^{3}$ samples/s)},
+  ymajorgrids, grid style={gray!25},
+  tick label style={font=\footnotesize},
+  label style={font=\small},
+  title style={font=\small},
+  every axis plot/.append style={line width=0.8pt,
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={black, solid, line width=0.6pt},
+    error bars/error mark options={black, solid, rotate=90, mark size=2.5pt, line width=0.6pt}},
+  legend style={draw=none, font=\small, legend columns=3,
+    /tikz/every even column/.append style={column sep=0.5cm}},
+]
+
+\nextgroupplot[title={10 epochs}, legend to name=tplegend]
+\addplot+[color=cjomlp, solid, mark=none] coordinates {(256,14.1) += (0,0.1) -= (0,0.2) (512,17.5) += (0,0.2) -= (0,0.1) (1024,19.9) += (0,0.2) -= (0,0.1) (2048,22.0) += (0,0.1) -= (0,0.5) (4096,23.2) += (0,0.3) -= (0,0.1) (8192,23.6) += (0,0.1) -= (0,0.1) (16384,23.3) += (0,0.3) -= (0,0.2) (32768,16.3) += (0,1.7) -= (0,1.1)};
+\addlegendentry{JoMLP (CPU)}
+\addplot+[color=ctcpu, densely dashed, mark=none] coordinates {(256,43.4) += (0,0.2) -= (0,0.6) (512,58.9) += (0,0.2) -= (0,0.4) (1024,69.8) += (0,0.1) -= (0,1.1) (2048,73.6) += (0,0.6) -= (0,0.8) (4096,79.5) += (0,0.4) -= (0,0.3) (8192,84.0) += (0,0.1) -= (0,0.5) (16384,84.7) += (0,0.5) -= (0,0.4) (32768,80.8) += (0,2.3) -= (0,0.7)};
+\addlegendentry{PyTorch CPU}
+\addplot+[color=ctgpu, densely dashdotted, mark=none] coordinates {(256,34.8) += (0,0.1) -= (0,0.7) (512,53.0) += (0,0.4) -= (0,0.9) (1024,71.5) += (0,0.2) -= (0,1.9) (2048,83.6) += (0,2.1) -= (0,1.4) (4096,91.9) += (0,0.7) -= (0,0.7) (8192,96.5) += (0,1.1) -= (0,3.6) (16384,98.7) += (0,4.2) -= (0,1.0) (32768,111.4) += (0,2.5) -= (0,3.7)};
+\addlegendentry{PyTorch GPU (MPS)}
+
+\nextgroupplot[title={20 epochs}]
+\addplot+[color=cjomlp, solid, mark=none] coordinates {(256,14.2) += (0,0.0) -= (0,0.1) (512,17.5) += (0,0.1) -= (0,0.3) (1024,20.0) += (0,0.1) -= (0,0.6) (2048,21.9) += (0,0.1) -= (0,0.1) (4096,23.1) += (0,0.1) -= (0,0.2) (8192,23.6) += (0,0.1) -= (0,0.1) (16384,23.4) += (0,0.1) -= (0,0.1) (32768,16.6) += (0,2.7) -= (0,1.4)};
+\addplot+[color=ctcpu, densely dashed, mark=none] coordinates {(256,43.4) += (0,0.2) -= (0,0.4) (512,59.0) += (0,0.2) -= (0,0.4) (1024,69.4) += (0,0.2) -= (0,0.4) (2048,73.5) += (0,0.7) -= (0,0.4) (4096,79.2) += (0,0.2) -= (0,0.7) (8192,83.5) += (0,0.1) -= (0,0.0) (16384,84.8) += (0,0.1) -= (0,0.2) (32768,83.2) += (0,1.6) -= (0,0.8)};
+\addplot+[color=ctgpu, densely dashdotted, mark=none] coordinates {(256,35.2) += (0,0.1) -= (0,0.1) (512,53.7) += (0,0.2) -= (0,0.3) (1024,72.6) += (0,0.2) -= (0,1.5) (2048,87.8) += (0,0.4) -= (0,2.7) (4096,93.7) += (0,2.1) -= (0,1.0) (8192,98.7) += (0,3.2) -= (0,1.8) (16384,102.5) += (0,3.3) -= (0,0.9) (32768,113.1) += (0,1.0) -= (0,8.1)};
+
+\nextgroupplot[title={50 epochs}]
+\addplot+[color=cjomlp, solid, mark=none] coordinates {(256,14.2) += (0,0.0) -= (0,0.2) (512,17.6) += (0,0.1) -= (0,0.0) (1024,20.2) += (0,0.0) -= (0,0.1) (2048,22.0) += (0,0.1) -= (0,0.1) (4096,23.2) += (0,0.0) -= (0,0.1) (8192,23.7) += (0,0.1) -= (0,0.1) (16384,23.7) += (0,0.1) -= (0,0.1) (32768,17.6) += (0,1.3) -= (0,1.6)};
+\addplot+[color=ctcpu, densely dashed, mark=none] coordinates {(256,43.4) += (0,0.3) -= (0,0.3) (512,59.1) += (0,0.2) -= (0,0.5) (1024,69.3) += (0,1.2) -= (0,0.1) (2048,73.6) += (0,1.2) -= (0,0.4) (4096,79.1) += (0,0.1) -= (0,0.4) (8192,83.5) += (0,0.1) -= (0,0.6) (16384,84.8) += (0,0.5) -= (0,0.5) (32768,85.0) += (0,0.4) -= (0,1.2)};
+\addplot+[color=ctgpu, densely dashdotted, mark=none] coordinates {(256,35.3) += (0,0.0) -= (0,0.0) (512,53.9) += (0,0.1) -= (0,0.1) (1024,73.1) += (0,0.1) -= (0,0.2) (2048,87.0) += (0,0.9) -= (0,2.3) (4096,96.9) += (0,1.0) -= (0,3.6) (8192,102.4) += (0,0.7) -= (0,3.3) (16384,108.4) += (0,1.0) -= (0,4.0) (32768,115.3) += (0,0.5) -= (0,2.4)};
+
+\end{groupplot}
+\node[anchor=south] at ($(group c1r1.north)!0.5!(group c3r1.north)+(0,0.6cm)$)
+  {\pgfplotslegendfromname{tplegend}};
+\end{tikzpicture}%
+}
+\caption{Training throughput by batch size for JoMLP, PyTorch CPU, and PyTorch GPU (MPS)
+for runs of 10, 20, and 50 epochs. Lines connect the medians of five runs (seeds 42--46);
+error bars span the minimum to the maximum.}
+\label{fig:throughput}
+\end{figure}

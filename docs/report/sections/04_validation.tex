@@ -1,0 +1,347 @@
+\section{Validation}
+
+\subsection{Validation Strategy}
+
+To verify the correctness of the NumPy-based MLP implementation, its computational results were compared against an equivalent model implemented in PyTorch.
+
+PyTorch was selected as a reference framework because it provides automatic differentiation and established implementations of neural network operations. The comparison was designed to validate the implementation at multiple stages, from forward propagation to parameter updates.
+
+The validation process consisted of four stages:
+
+\begin{itemize}
+    \item \textbf{Prediction:} Comparison of outputs produced by both implementations.
+    \item \textbf{Loss:} Comparison of loss values computed from identical predictions and target labels.
+    \item \textbf{Gradients:} Comparison of gradients with respect to weights and biases.
+    \item \textbf{Parameter Updates:} Comparison of model parameters after applying the corresponding optimization algorithms.
+\end{itemize}
+
+Rather than testing every possible combination of activation functions, loss functions, and optimizers, the validation procedure adopted a one-factor-at-a-time approach. One component was changed at a time while the remaining components were kept at their dataset-specific default configurations.
+
+This approach allowed each component to be evaluated independently and made it easier to identify the source of discrepancies.
+
+\subsection{Datasets and Model Configurations}
+
+Four datasets covering both classification and regression tasks were used to evaluate the implementation.
+
+\begin{table}[H]
+    \centering
+    \caption{Datasets and corresponding MLP architectures.}
+    \begin{tabular}{llll}
+        \toprule
+        \textbf{Dataset} & \textbf{Task} & \textbf{Architecture} & \textbf{Default Loss} \\
+        \midrule
+        XOR & Binary Classification & $[2,4,1]$ & BCE \\
+        Iris & Multiclass Classification & $[4,8,3]$ & CCE \\
+        California Housing & Regression & $[8,8,8,1]$ & MSE \\
+        Energy Efficiency & Regression & $[8,16,16,2]$ & MSE \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The input and target data were converted to double-precision floating-point arrays (\texttt{float64}) before being passed to either implementation.
+
+The datasets were prepared as follows:
+
+\begin{itemize}
+    \item \textbf{XOR:} Two-dimensional input features and binary targets represented as column vectors.
+    \item \textbf{Iris:} Four input features and three classes. Class labels were converted into one-hot encoded vectors.
+    \item \textbf{California Housing:} Eight input features and a single continuous target value.
+    \item \textbf{Energy Efficiency:} Eight input features and two continuous target values, corresponding to heating and cooling loads.
+\end{itemize}
+
+The default activation configurations were selected according to the corresponding tasks:
+
+\begin{table}[H]
+    \centering
+    \caption{Default activation configurations.}
+    \begin{tabular}{ll}
+        \toprule
+        \textbf{Dataset} & \textbf{Activation Functions} \\
+        \midrule
+        XOR & Tanh, Sigmoid \\
+        Iris & ReLU, Softmax \\
+        California Housing & ReLU, ReLU, Identity \\
+        Energy Efficiency & ReLU, ReLU, Identity \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The same dataset arrays, model architectures, and target representations were supplied to both implementations. Each validation case used the complete corresponding dataset rather than a separately sampled mini-batch.
+
+\subsection{Experimental Configurations}
+
+Three independent groups of experiments were conducted to validate activation functions, loss functions, and optimizers.
+
+\subsubsection{Activation Function Tests}
+
+The activation function at the first trainable layer was replaced while the remaining activation functions were kept unchanged.
+
+The following activation functions were evaluated:
+
+\begin{equation}
+    \text{ReLU},\quad
+    \text{Sigmoid},\quad
+    \text{Tanh},\quad
+    \text{Identity}.
+\end{equation}
+
+The default loss function and network architecture were maintained for each dataset.
+
+For these tests, both implementations used SGD with a learning rate of $0.01$.
+
+\subsubsection{Loss Function Tests}
+
+The loss function was changed while the default activation configuration and network architecture were preserved.
+
+The evaluated loss functions were:
+
+\begin{equation}
+    \text{MSE},\quad
+    \text{BCE},\quad
+    \text{CCE}.
+\end{equation}
+
+Not every loss function was applicable to every dataset. Therefore, the available loss functions were restricted according to the task:
+
+\begin{itemize}
+    \item \textbf{XOR:} MSE and BCE.
+    \item \textbf{Iris:} MSE and CCE.
+    \item \textbf{California Housing:} MSE only.
+    \item \textbf{Energy Efficiency:} MSE only.
+\end{itemize}
+
+SGD with a learning rate of $0.01$ was used during these tests to keep the optimization configuration consistent.
+
+For CCE, the PyTorch reference used negative log-likelihood loss (\texttt{NLLLoss}) applied to the logarithm of the Softmax predictions. Integer class targets were obtained from the one-hot encoded labels.
+
+\subsubsection{Optimizer Tests}
+
+Finally, the optimizer was replaced while the default activation functions, loss function, and network architecture were kept unchanged.
+
+Six optimization algorithms were evaluated:
+
+\begin{table}[H]
+    \centering
+    \caption{Optimizer configurations used in the validation experiments.}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Optimizer} & \textbf{Learning Rate} & \textbf{Additional Parameters} \\
+        \midrule
+        SGD & $0.01$ & -- \\
+        Momentum & $0.01$ & $\beta=0.9$ \\
+        NAG & $0.01$ & $\beta=0.9$ \\
+        AdaGrad & $0.01$ & $\epsilon=10^{-8}$ \\
+        RMSProp & $0.001$ & $\gamma=0.99,\ \epsilon=10^{-8}$ \\
+        Adam & $0.001$ & Default $\beta_1,\beta_2,\epsilon$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Each NumPy optimizer was paired with its corresponding PyTorch implementation using matching hyperparameter values.
+
+In particular, Momentum and NAG were compared against PyTorch's SGD optimizer configured with momentum. NAG was paired with \texttt{nesterov=True}.
+
+\subsection{Ensuring Equivalent Initial Conditions}
+
+A fair numerical comparison requires both implementations to start from identical model parameters.
+
+For each test case, the NumPy-based MLP was initialized first using its weight initialization procedure. An equivalent PyTorch model was then constructed using the library's conversion utilities.
+
+The initialized weights and biases were copied from the NumPy model into the corresponding PyTorch layers.
+
+Since the two implementations use different weight layouts, the conversion process also accounts for the required transposition of weight matrices.
+
+Both models were configured to use double-precision floating-point values. The input and target arrays were likewise converted to \texttt{float64} tensors before being passed to PyTorch.
+
+This procedure ensured that both implementations used:
+
+\begin{itemize}
+    \item Identical network architectures.
+    \item Identical initial weights and biases.
+    \item Identical input samples and target labels.
+    \item Matching loss functions and optimizer hyperparameters.
+    \item Consistent numerical precision.
+\end{itemize}
+
+The initial parameters were generated by the NumPy implementation and copied to PyTorch, rather than initializing the two models independently. This eliminated differences caused by independently generated initial weights.
+
+\subsection{Numerical Comparison Procedure}
+
+For each test configuration, the NumPy and PyTorch models performed the same sequence of operations.
+
+First, both models computed predictions from the same input data. Their loss values were then calculated using the corresponding loss functions.
+
+Next, gradients were computed independently. The NumPy implementation used its manually implemented backpropagation procedure, while PyTorch used automatic differentiation.
+
+Finally, the corresponding optimizers updated the model parameters, and the resulting weights and biases were compared.
+
+The comparison was performed element-wise using both relative and absolute tolerances:
+
+\begin{equation}
+    |a-b|
+    \leq
+    \text{atol}
+    +
+    \text{rtol}\cdot|b|,
+\end{equation}
+
+where $a$ denotes a value from the NumPy implementation and $b$ denotes the corresponding PyTorch value.
+
+The following tolerances were used throughout the experiments:
+
+\begin{equation}
+    \text{rtol}=10^{-5},
+    \qquad
+    \text{atol}=10^{-7}.
+\end{equation}
+
+A comparison was considered successful only when the corresponding arrays had identical shapes, contained finite values, and satisfied the specified numerical tolerance.
+
+\subsection{Automated Validation Procedure}
+
+The validation process was automated to systematically evaluate all four datasets and their corresponding configurations.
+
+For each dataset, the procedure independently iterated through the activation functions, applicable loss functions, and optimizers. A new NumPy model was initialized for each configuration, and its parameters were copied into an equivalent PyTorch model before comparison.
+
+The overall procedure can be summarized as follows:
+
+\begin{lstlisting}[language=Python, caption={Simplified validation procedure.}]
+for dataset in datasets:
+
+    activations, losses, optimizers = initialize_tests()
+
+    # Activation tests
+    for activation in activations:
+        model = build_model(dataset, activation=activation)
+        compare_with_torch(model, dataset)
+
+    # Loss tests
+    for loss in applicable_losses(dataset):
+        model = build_model(dataset, loss=loss)
+        compare_with_torch(model, dataset)
+
+    # Optimizer tests
+    for optimizer in optimizers:
+        model = build_model(dataset, optimizer=optimizer)
+        compare_with_torch(model, dataset)
+\end{lstlisting}
+
+For every configuration, the comparison routine checked predictions, loss values, weight gradients, bias gradients, and updated parameters.
+
+The results of individual comparisons were recorded with their corresponding dataset, test category, and component name. Failed comparisons were additionally associated with their maximum absolute error and failure reason.
+
+After all tests were completed, the results were summarized and exported to CSV and text files for further analysis.
+
+\subsection{Validation Results}
+
+A total of 548 individual numerical comparisons were performed across the four datasets.
+
+The overall results are summarized below.
+
+\begin{table}[H]
+    \centering
+    \caption{Overall numerical validation results.}
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Metric} & \textbf{Result} \\
+        \midrule
+        Total Comparisons & 548 \\
+        Passed & 528 \\
+        Failed & 20 \\
+        Pass Rate & 96.35\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+All 20 failed comparisons occurred during parameter updates when using NAG. No discrepancies were observed in predictions, loss computation, or weight and bias gradients.
+
+The failures were distributed across the four datasets according to the number of trainable layers:
+
+\begin{table}[H]
+    \centering
+    \caption{Distribution of failed parameter update comparisons.}
+    \begin{tabular}{lrrr}
+        \toprule
+        \textbf{Dataset} & \textbf{Total Checks} & \textbf{Failed} & \textbf{Passed} \\
+        \midrule
+        XOR & 120 & 4 & 116 \\
+        Iris & 120 & 4 & 116 \\
+        California Housing & 154 & 6 & 148 \\
+        Energy Efficiency & 154 & 6 & 148 \\
+        \midrule
+        \textbf{Total} & \textbf{548} & \textbf{20} & \textbf{528} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The number of failed comparisons corresponds to the weight and bias parameters of each trainable layer in the NAG tests. For example, the XOR and Iris networks each contain two trainable layers, resulting in four failed parameter comparisons per dataset. The regression networks each contain three trainable layers, resulting in six failed comparisons.
+
+\subsection{Analysis of NAG Discrepancies}
+
+All 20 failed comparisons occurred during parameter updates when using NAG. No discrepancies were observed in predictions, loss values, or weight and bias gradients.
+
+This indicates that the observed differences originated from the optimizer update procedures rather than the forward or backward propagation implementations.
+
+The NAG optimizer implemented in JoMLP follows a look-ahead gradient formulation. Let $\boldsymbol{\theta}_t$ denote the model parameters and $\mathbf{v}_t$ the momentum vector. The look-ahead parameters are first computed as
+
+\begin{equation}
+    \boldsymbol{\theta}_{\mathrm{look}}
+    =
+    \boldsymbol{\theta}_t
+    +
+    \beta\mathbf{v}_t.
+\end{equation}
+
+The gradient is then evaluated at this look-ahead position:
+
+\begin{equation}
+    \mathbf{g}_t
+    =
+    \nabla_{\boldsymbol{\theta}}
+    \mathcal{L}(\boldsymbol{\theta}_{\mathrm{look}}).
+\end{equation}
+
+The momentum and model parameters are subsequently updated as
+
+\begin{align}
+    \mathbf{v}_{t+1}
+    &=
+    \beta\mathbf{v}_t-\alpha\mathbf{g}_t, \\
+    \boldsymbol{\theta}_{t+1}
+    &=
+    \boldsymbol{\theta}_t+\mathbf{v}_{t+1}.
+\end{align}
+
+In contrast, PyTorch's SGD optimizer with \texttt{nesterov=True} computes the gradient at the current parameter position and combines it with the updated momentum buffer to determine the parameter update direction. Without weight decay or dampening, its update can be expressed as
+
+\begin{align}
+    \mathbf{g}_t
+    &=
+    \nabla_{\boldsymbol{\theta}}
+    \mathcal{L}(\boldsymbol{\theta}_t), \\
+    \mathbf{b}_t
+    &=
+    \beta\mathbf{b}_{t-1}+\mathbf{g}_t, \\
+    \mathbf{d}_t
+    &=
+    \mathbf{g}_t+\beta\mathbf{b}_t, \\
+    \boldsymbol{\theta}_{t+1}
+    &=
+    \boldsymbol{\theta}_t-\alpha\mathbf{d}_t,
+\end{align}
+
+where $\mathbf{b}_t$ denotes the momentum buffer and $\mathbf{d}_t$ the resulting update direction.
+
+The two methods implement the same algorithm but store different variables.
+JoMLP stores $\boldsymbol{\theta}_t$, whereas PyTorch stores the look-ahead
+position. To see this, let
+$\boldsymbol{\phi}_t = \boldsymbol{\theta}_t + \beta\mathbf{v}_t$ and
+$\mathbf{v}_t = -\alpha\mathbf{b}_{t-1}$, with $\mathbf{b}_{-1}=\mathbf{0}$.
+For a constant learning rate, JoMLP's update can be rewritten as
+\begin{equation}
+\boldsymbol{\phi}_{t+1}
+= \boldsymbol{\phi}_t - \alpha\left(\mathbf{g}_t + \beta\mathbf{b}_t\right),
+\end{equation}
+which is exactly PyTorch's Nesterov update. The 20 failed comparisons
+therefore arise from comparing $\boldsymbol{\theta}_t$ with
+$\boldsymbol{\phi}_t$, not from an error in either implementation.
